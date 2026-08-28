@@ -11,6 +11,7 @@ A self-hosted, voice-and-text conversational assistant, built from the ground up
 - [`docs/02-decisions.md`](docs/02-decisions.md) — decisions log (append as new calls get made)
 - [`docs/03-architecture.md`](docs/03-architecture.md) — code-level framework design: folder structure, base-class contracts, how new backends/skills/devices plug in
 - [`docs/04-config-and-secrets.md`](docs/04-config-and-secrets.md) — config file setup (YAML + `.env`)
+- [`docs/phases/`](docs/phases/) — full step-by-step build spec per phase (goals, tasks, done-criteria, flagged unknowns). Phases 0-3 are fully detailed now; Phases 4-7 are outlined and get full detail as each one starts.
 
 ## Repo Layout
 

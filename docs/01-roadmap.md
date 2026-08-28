@@ -1,5 +1,7 @@
 # Phased Roadmap
 
+This is the high-level summary. Full step-by-step specs (concrete tasks, done-criteria, flagged unknowns) live in [`phases/`](phases/) — one file per phase.
+
 ### Phase 0 — Foundations (Weeks 1-3)
 - Benchmark llama.cpp (SYCL) vs IPEX-LLM vs Ollama(Vulkan) on the B580
 - Pick a starter model (7-9B quantized, e.g. Qwen2.5-7B-Instruct or Llama-3.1-8B, Q4_K_M)
