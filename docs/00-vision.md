@@ -15,28 +15,28 @@ A self-hosted, voice-and-text conversational assistant that:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                     CLIENT LAYER                        │
-│  (text chat UI now → mic/speaker device later)          │
-└───────────────────────┬─────────────────────────────────┘
-                        │ WebSocket / HTTP
+│                     CLIENT LAYER                          │
+│  (text chat UI now → mic/speaker device later)            │
+└───────────────────────┬───────────────────────────────────┘
+                         │ WebSocket / HTTP
 ┌───────────────────────▼───────────────────────────────────┐
-│                 ORCHESTRATION LAYER                       │
-│  - Conversation manager (session, context window)         │
-│  - Tool/function-call router                              │
-│  - Memory manager (short + long term)                     │
-└──────┬──────────────────┬───────────────────┬─────────────┘
-       │                  │                   │
-┌──────▼──────┐   ┌───────▼────────┐   ┌──────▼─────────┐
-│ LLM SERVER  │   │ LOCAL STORE    │   │ TOOLS/SKILLS   │
-│ llama.cpp   │   │ SQLite/Postgres│   │ Home Assistant │
-│ (SYCL, Arc) │   │ Vector DB      │   │ Calendar       │
-│             │   │ (Chroma/Qdrant)│   │ Web search     │
-└─────────────┘   └────────────────┘   │ Custom skills  │
-                                       └────────────────┘
+│                 ORCHESTRATION LAYER                        │
+│  - Conversation manager (session, context window)          │
+│  - Tool/function-call router                                │
+│  - Memory manager (short + long term)                       │
+└──────┬──────────────────┬──────────────────┬───────────────┘
+       │                  │                  │
+┌──────▼──────┐   ┌───────▼───────┐   ┌──────▼──────────┐
+│  LLM SERVER  │   │  LOCAL STORE   │   │  TOOLS/SKILLS   │
+│ llama.cpp    │   │  SQLite/Postgres│   │ Home Assistant  │
+│ (SYCL, Arc)  │   │  Vector DB      │   │ Calendar        │
+│              │   │  (Chroma/Qdrant)│   │ Web search       │
+└──────────────┘   └────────────────┘   │ Custom skills    │
+                                          └──────────────────┘
                     ┌────────────────┐
-                    │ CLOUD CACHE    │  ← only for heavy/long tasks
-                    │ (self-hosted   │    auto-purge after TTL
-                    │ MinIO or S3)   │
+                    │ CLOUD CACHE     │  ← only for heavy/long tasks
+                    │ (self-hosted    │    auto-purge after TTL
+                    │ MinIO or S3)    │
                     └────────────────┘
 ```
 

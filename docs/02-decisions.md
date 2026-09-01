@@ -27,6 +27,6 @@ Format: decision, options considered, what was picked, why. Append to this file 
 
 - **HA vs. direct-device-control** — with only 3 lights + 1 mic/speaker, do we skip Home Assistant and write direct device-control skills, or stand up HA as an abstraction layer now so it scales if more devices get added? Decide at Phase 5, not a blocker before then.
 - **Physical form factor** for any future client devices beyond the Echo Dot shell.
-- **Inference backend** — llama.cpp+SYCL vs IPEX-LLM vs Ollama+Vulkan — resolved by benchmarking in Phase 0.
+- **Inference backend** — llama.cpp+SYCL vs IPEX-LLM vs Ollama+Vulkan — resolved by benchmarking in Phase 0. **Resolved:** IPEX-LLM dropped early (archived by Intel Jan 2026, install index returns 403). Benchmarked llama.cpp+SYCL, llama.cpp+Vulkan, Ollama+Vulkan on Qwen2.5-7B-Instruct Q4_K_M. **Chosen: llama.cpp + Vulkan** — 411.8 t/s prompt processing, 70.4 t/s generation, 7.8GB loaded / 1.8GB unloaded, no extra runtime dependency (unlike SYCL's oneAPI requirement). Won on both speed metrics over both alternatives. Full table in `phases/phase-0-foundations.md`.
 - **Model size** — 7-9B vs 12-14B, constrained by 12GB VRAM + quantization (Q4/Q5). Finalize after Phase 0 benchmarks.
 - **Vector DB** — Chroma (simpler) vs Qdrant (more scalable). Leaning Chroma to start; revisit if it becomes a bottleneck.
