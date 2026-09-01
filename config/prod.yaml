@@ -1,0 +1,4 @@
+# Overrides for the dedicated server (Phase 6). Placeholder for now.
+
+llm:
+  idle_unload_seconds: null   # always-on once we're not sharing the GPU with gaming

@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Models — multi-gigabyte, never belong in git
+*.gguf
+*.bin
+*.safetensors
+
+# Local data — DB files, vector store data
+data/
+
+# Node (web-ui, later)
+node_modules/
+dist/
+
+# OS/editor cruft
+.DS_Store
+.vscode/
+*.swp

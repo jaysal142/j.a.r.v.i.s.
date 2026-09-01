@@ -1,0 +1,5 @@
+# Overrides for the dev PC (your personal machine).
+# Only list keys that differ from default.yaml — no need to repeat everything.
+
+# (Currently identical to default.yaml — dev IS the default target right now.
+#  This file exists so the pattern is established before prod.yaml needs it.)

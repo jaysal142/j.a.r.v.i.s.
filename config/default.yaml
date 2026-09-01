@@ -1,0 +1,19 @@
+llm:
+  backend: llama_cpp_vulkan   # chosen in Phase 0 — see docs/02-decisions.md
+  server_url: "http://127.0.0.1:8080"  # llama-server's HTTP endpoint
+  model_path: "C:/models/qwen2.5-7b-instruct-q4_k_m.gguf"
+  idle_unload_seconds: 300     # unload from VRAM after 5 min idle (dev PC — protects gaming perf)
+  context_window: 4096
+
+memory:
+  vector_store: chroma
+  db_path: "data/jarvis.db"
+
+storage:
+  cloud_cache:
+    provider: minio
+    ttl_hours: 48
+
+features:
+  voice_enabled: false             # flips on at Phase 4
+  home_automation_enabled: false   # flips on at Phase 5

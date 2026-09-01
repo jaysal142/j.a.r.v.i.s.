@@ -1,0 +1,15 @@
+# Local services for JARVIS. Empty for now — services get added as each
+# phase needs them:
+#   Phase 1: postgres (if/when we outgrow SQLite — not needed at Phase 1 start)
+#   Phase 1: chroma (vector store for memory)
+#   Phase 3: minio (cloud cache)
+#
+# services:
+#   chroma:
+#     image: chromadb/chroma
+#     ports:
+#       - "8000:8000"
+#     volumes:
+#       - ../data/chroma:/chroma/chroma
+
+services: {}
